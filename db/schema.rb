@@ -311,6 +311,11 @@ ActiveRecord::Schema[7.0].define(version: 2022_10_25_214533) do
     t.datetime "confirmation_sent_at", precision: nil
     t.string "unconfirmed_email"
     t.string "session_token"
+    t.boolean "two_factor_enabled", default: false
+    t.string "two_factor_code"
+    t.datetime "two_factor_code_sent_at"
+    t.datetime "two_factor_code_expires_at"
+    t.integer "two_factor_attempts", default: 0
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["invitation_token"], name: "index_users_on_invitation_token", unique: true

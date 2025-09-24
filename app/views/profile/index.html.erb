@@ -11,6 +11,33 @@
       <div>
         <%= link_to t('profile.index.edit_user'), edit_user_registration_path %>
       </div>
+      
+      <!-- ADD 2FA TOGGLE HERE -->
+      <div class="two-factor-section">
+        <h4><%= t('two_factor.settings.title') %></h4>
+        <% if current_user.two_factor_enabled? %>
+          <div class="two-factor-status enabled">
+            <i class="fa fa-shield" style="color: green;"></i>
+            <%= t('two_factor.status.enabled') %>
+          </div>
+          <%= link_to t('two_factor.disable'), 
+                two_factor_disable_path, 
+                method: :post, 
+                class: "btn btn-danger btn-sm",
+                confirm: t('two_factor.disable_confirm') %>
+        <% else %>
+          <div class="two-factor-status disabled">
+            <i class="fa fa-shield" style="color: red;"></i>
+            <%= t('two_factor.status.disabled') %>
+          </div>
+          <%= link_to t('two_factor.enable'), 
+                two_factor_enable_path, 
+                method: :post, 
+                class: "btn btn-success btn-sm" %>
+        <% end %>
+      </div>
+      <!-- END 2FA TOGGLE -->
+      
     <% end %>
     <% if @profile.location.present? %>
       <div>

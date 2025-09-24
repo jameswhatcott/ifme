@@ -10,8 +10,26 @@ class SessionsController < Devise::SessionsController
   end
 
   def create
-    super
-    set_user_locale if user_signed_in?
+    user = User.find_by(email: sign_in_params[:email])
+    
+    if user&.valid_password?(sign_in_params[:password])
+      if user.two_factor_enabled?
+        # Generate and send 2FA code
+        code = user.generate_two_factor_code!
+        TwoFactorMailer.send_code(user, code).deliver_now
+        
+        # Store user ID in session for 2FA verification
+        session[:pending_two_factor_user_id] = user.id
+        
+        redirect_to two_factor_verify_path, notice: I18n.t('two_factor.code_sent')
+      else
+        # Normal login without 2FA
+        super
+        set_user_locale if user_signed_in?
+      end
+    else
+      super
+    end
   end
 
   def destroy

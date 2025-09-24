@@ -1078,3 +1078,36 @@ en:
       premade2_description: >-
         What is one thing you appreciate about yourself?<br />What are you
         looking forward to today?
+
+  two_factor:
+    settings:
+      title: "Security Settings"
+    status:
+      enabled: "Two-Factor Authentication: Enabled"
+      disabled: "Two-Factor Authentication: Disabled"
+    enable: "Enable 2FA"
+    disable: "Disable 2FA"
+    disable_confirm: "Are you sure you want to disable two-factor authentication? This will make your account less secure."
+    verify:
+      title: "Two-Factor Authentication"
+      instructions: "Please enter the 6-digit code sent to your email"
+      code_label: "Verification Code"
+      submit: "Verify"
+      invalid_code: "Invalid or expired code. Please try again."
+    resend:
+      link: "Resend Code"
+      sent: "A new code has been sent to your email"
+      locked: "Too many attempts. Please try again later."
+    mailer:
+      title: "Your Verification Code"
+      greeting: "Hello %{name},"
+      code_message: "Your verification code is:"
+      expires_message: "This code expires at %{expires_at}"
+      security_notice: "If you didn't request this code, please ignore this email."
+      code_subject: "Your Verification Code"
+    enabled: "Two-factor authentication has been enabled"
+    disabled: "Two-factor authentication has been disabled"
+    already_enabled: "Two-factor authentication is already enabled"
+    not_enabled: "Two-factor authentication is not enabled"
+    code_sent: "A verification code has been sent to your email"
+    session_expired: "Your session has expired. Please log in again."

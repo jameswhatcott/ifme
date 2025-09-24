@@ -150,4 +150,19 @@ Rails.application.routes.draw do
   end
 
   root 'pages#home'
+
+  devise_scope :user do
+    get 'two_factor/verify', to: 'two_factor#verify', as: :two_factor_verify
+    post 'two_factor/verify', to: 'two_factor#verify'
+    post 'two_factor/resend', to: 'two_factor#resend', as: :two_factor_resend
+    post 'two_factor/enable', to: 'two_factor#enable', as: :two_factor_enable
+    post 'two_factor/disable', to: 'two_factor#disable', as: :two_factor_disable
+  end
+
+  resources :two_factor, only: [] do
+    collection do
+      post :enable
+      post :disable
+    end
+  end
 end

@@ -50,6 +50,11 @@
 #  confirmation_sent_at   :datetime
 #  unconfirmed_email      :string
 #  session_token          :string
+#  two_factor_enabled     :boolean, default: false
+#  two_factor_code        :string
+#  two_factor_code_sent_at :datetime
+#  two_factor_code_expires_at :datetime
+#  two_factor_attempts    :integer, default: 0
 #
 
 class User < ApplicationRecord
@@ -232,6 +237,51 @@ class User < ApplicationRecord
         dr.update!(status_id: Users::DataRequest::STATUS[:deleted])
       end
     end
+  end
+
+  # 2FA Methods
+  def enable_two_factor!
+    update!(two_factor_enabled: true)
+  end
+
+  def disable_two_factor!
+    update!(two_factor_enabled: false, two_factor_code: nil)
+  end
+
+  def generate_two_factor_code!
+    code = SecureRandom.random_number(100000..999999).to_s
+    expires_at = 10.minutes.from_now
+    
+    update!(
+      two_factor_code: code,
+      two_factor_code_sent_at: Time.current,
+      two_factor_code_expires_at: expires_at,
+      two_factor_attempts: 0
+    )
+    
+    code
+  end
+
+  def verify_two_factor_code?(code)
+    return false if two_factor_code.blank? || code.blank?
+    return false if two_factor_code_expires_at < Time.current
+    return false if two_factor_attempts >= 3
+    
+    if two_factor_code == code
+      update!(two_factor_code: nil, two_factor_attempts: 0)
+      true
+    else
+      increment!(:two_factor_attempts)
+      false
+    end
+  end
+
+  def two_factor_code_valid?
+    two_factor_code.present? && two_factor_code_expires_at > Time.current
+  end
+
+  def two_factor_locked?
+    two_factor_attempts >= 3
   end
 
   private_class_method def self.update_access_token_fields(user:, access_token:)

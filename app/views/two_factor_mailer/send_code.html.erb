@@ -1,0 +1,13 @@
+<h2><%= I18n.t('two_factor.mailer.title') %></h2>
+
+<p><%= I18n.t('two_factor.mailer.greeting', name: @user.name) %></p>
+
+<p><%= I18n.t('two_factor.mailer.code_message') %></p>
+
+<div style="background-color: #f5f5f5; padding: 20px; text-align: center; margin: 20px 0;">
+  <h1 style="font-size: 32px; letter-spacing: 5px; color: #333;"><%= @code %></h1>
+</div>
+
+<p><%= I18n.t('two_factor.mailer.expires_message', expires_at: @expires_at.strftime('%H:%M')) %></p>
+
+<p><%= I18n.t('two_factor.mailer.security_notice') %></p>

@@ -13,6 +13,7 @@ class ApplicationController < ActionController::Base
   before_action :if_not_signed_in, unless: :devise_controller?
   before_action :set_sentry_context, if: proc { Rails.env.production? }
   before_action :set_locale
+  # before_action :ensure_two_factor_verified
   around_action :with_timezone
 
   private
@@ -67,5 +68,19 @@ class ApplicationController < ActionController::Base
     cookies[:pwned] = { value: true, expires: 10.minutes.from_now } if resource.respond_to?(:pwned?) && resource.pwned?
 
     super
+  end
+
+  def ensure_two_factor_verified
+    return unless user_signed_in?
+    return unless current_user.two_factor_enabled?
+    return if session[:two_factor_verified]
+    return if controller_name == 'two_factor'
+    return if controller_name == 'sessions'
+    return if controller_name == 'devise/sessions'
+    
+    # Only redirect if we're not already in a 2FA flow
+    unless request.path == two_factor_verify_path
+      redirect_to two_factor_verify_path
+    end
   end
 end
